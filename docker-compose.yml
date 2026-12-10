@@ -1,0 +1,8 @@
+services:
+  bot:
+    build: .
+    restart: unless-stopped   # бот поднимется сам после сбоя или перезагрузки сервера
+    env_file: .env
+    volumes:
+      - ./data:/app/data
+      - ./knowledge.md:/app/knowledge.md:ro
